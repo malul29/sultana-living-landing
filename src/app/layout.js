@@ -33,6 +33,7 @@ export const metadata = {
 };
 
 import { Analytics } from "@vercel/analytics/react";
+import Script from "next/script";
 
 export default function RootLayout({ children }) {
   return (
@@ -40,6 +41,16 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Analytics />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-5XFP0ZKQES"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XFP0ZKQES');`}
+        </Script>
       </body>
     </html>
   );
